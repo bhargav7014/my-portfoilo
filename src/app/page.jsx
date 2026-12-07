@@ -29,9 +29,8 @@ const personalProjects = [
   { number: "02", type: "AI / ANDROID", title: "Indian AI Recipes — Android App", text: "An AI-powered Indian recipe companion built with React Native and Expo, featuring recipe discovery, AI Kitchen, favourites, chat history and offline connectivity handling.", href: GITHUB + "/Bharat-ai-recipe-app", downloadUrl: "https://expo.dev/artifacts/eas/0EgktOD1Ks5D5iwbDZxwHug-X52msopF5zd2Rgk7HoE.apk" },
   { number: "03", type: "BACKEND / AI / DATABASES", title: "Indian AI Recipes — Backend", text: "Built an Express 5 REST API with Supabase PostgreSQL for recipe CRUD, search, profiles and favourites. Integrated Groq for AI recipe generation and Perplexity for the cooking-assistant chat endpoint.", href: GITHUB + "/indian-recipe-app-backend" },
   { number: "04", type: "IoT / BACKEND / REAL-TIME", title: "IoT Device Monitoring Platform", text: "A personal full-stack IoT platform for device registration, telemetry ingestion, historical data, threshold alerts and live events. Uses Node.js, TypeScript, Express, MongoDB, Redis, Socket.IO, JWT/RBAC and Docker. Source repository is private.", privateProject: true },
-  { number: "05", type: "JAVASCRIPT / TYPESCRIPT / OPEN SOURCE", title: "Toonkit", text: "A developer toolkit for parsing and serializing TOON data, with HTTP client helpers and adapters for Express, Fastify, Hono and Next.js.", href: GITHUB + "/toonkit" },
   { number: "06", type: "3D / WEB", title: "Ancient Dragon", text: "An immersive web experience featuring interactive 3D and canvas effects, constellation lore, scroll-driven visuals, animations and responsive layouts.", href: "https://ancient-dragon.vercel.app/" },
-  { number: "07", type: "WEB / REACT", title: "Weather App", text: "A React-based weather application built with Vite.", href: GITHUB + "/WeatherApp" },
+  { number: "06", type: "WEB / REACT", title: "Weather App", text: "A React-based weather application built with Vite.", href: GITHUB + "/WeatherApp" },
 ]
 
 function WorldCanvas({ progress, mouseX, mouseY }) {
