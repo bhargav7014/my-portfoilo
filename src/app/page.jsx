@@ -50,14 +50,6 @@ const workProjects = [
 const personalProjects = [
   {
     number: "01",
-    type: "AI / WEB",
-    title: "AI Resume Analyzer",
-    text: "React application with an Express backend for AI-assisted resume analysis, ATS-focused feedback, and PDF/DOCX document processing.",
-    tags: ["React", "Express", "Google AI", "PDF/DOCX"],
-    href: GITHUB + "/ai-resume",
-  },
-  {
-    number: "02",
     type: "AI / ANDROID",
     title: "Indian AI Recipes — Android App",
     text: "AI-powered Indian recipe companion built with React Native and Expo, featuring recipe discovery, AI Kitchen, favourites, chat history, and offline connectivity handling.",
@@ -66,7 +58,7 @@ const personalProjects = [
     downloadUrl: "https://expo.dev/artifacts/eas/0EgktOD1Ks5D5iwbDZxwHug-X52msopF5zd2Rgk7HoE.apk",
   },
   {
-    number: "03",
+    number: "02",
     type: "BACKEND / AI / POSTGRES",
     title: "Indian AI Recipes — Backend",
     text: "Express.js REST API with Supabase PostgreSQL for recipe management, search, favourites, and AI-powered recipe generation.",
@@ -74,7 +66,7 @@ const personalProjects = [
     href: GITHUB + "/indian-recipe-app-backend",
   },
   {
-    number: "04",
+    number: "03",
     type: "3D / WEB",
     title: "Ancient Dragon",
     text: "Immersive web experience featuring interactive 3D and canvas effects, constellation lore, scroll-driven visuals, animations, and responsive layouts.",
@@ -82,12 +74,20 @@ const personalProjects = [
     href: "https://ancient-dragon.vercel.app/",
   },
   {
-    number: "05",
+    number: "04",
     type: "WEB / REACT",
     title: "Weather App",
     text: "Modern React weather application built with Vite, delivering clean forecast cards and responsive real-time weather lookup.",
     tags: ["React", "Vite", "Weather API"],
     href: GITHUB + "/WeatherApp",
+  },
+  {
+    number: "05",
+    type: "AI / WEB",
+    title: "AI Resume Analyzer",
+    text: "React application with an Express backend for AI-assisted resume analysis, ATS-focused feedback, and PDF/DOCX document processing.",
+    tags: ["React", "Express", "Google AI", "PDF/DOCX"],
+    href: GITHUB + "/ai-resume",
   },
   {
     number: "06",
