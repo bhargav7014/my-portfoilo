@@ -22,7 +22,8 @@ const projects = [
   { number: "01", type: "BLE / IoT", title: "BLE Power", text: "IoT mobile application work focused on BLE communication, device pairing and device management, using Realm Database and Zustand for local data and state handling.", href: GITHUB },
   { number: "02", type: "AI / WEB", title: "AI Resume Analyzer", text: "React/Vite resume application integrating Google Gemini AI for resume analysis and ATS-focused insights, with PDF/DOCX document handling.", href: GITHUB + "/ai-resume" },
   { number: "03", type: "MOBILE / IoT", title: "LIV App", text: "Connected-health mobile application work including device link/unlink flows, Sleep and Activity modules, and REST API integration.", href: GITHUB },
-  { number: "04", type: "3D / WEB", title: "Ancient Dragon", text: "Cinematic 3D-inspired web experience featuring a scroll-driven dragon transformation, frame-based animation, immersive visuals and responsive interactions.", href: "https://ancient-dragon.vercel.app/" },
+  { number: "04", type: "AI / MOBILE", title: "Indian AI Recipes", text: "Open-source Android recipe app powered by Google AI, Perplexity and Grok AI. No login required.", href: GITHUB + "/Bharat-ai-recipe-app", downloadUrl: "https://expo.dev/artifacts/eas/0EgktOD1Ks5D5iwbDZxwHug-X52msopF5zd2Rgk7HoE.apk" },
+  { number: "05", type: "3D / WEB", title: "Ancient Dragon", text: "Cinematic 3D-inspired web experience featuring a scroll-driven dragon transformation, frame-based animation, immersive visuals and responsive interactions.", href: "https://ancient-dragon.vercel.app/" },
 ]
 
 function WorldCanvas({ progress, mouseX, mouseY }) {
@@ -373,6 +374,8 @@ function SkillCard({ skill }) {
 export default function Portfolio() {
   const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [recipeDownloadBusy, setRecipeDownloadBusy] = useState(false)
+  const recipeDownloadTimer = useRef(null)
   const pctRef = useRef(null)
   const scrollProgress = useMotionValue(0)
   const mouseX = useMotionValue(0.5)
@@ -545,9 +548,30 @@ export default function Portfolio() {
               <p className={styles.eyebrow}>{project.type}</p>
               <h3>{project.title}</h3>
               <p className={styles.projectDescription}>{project.text}</p>
-              <a href={project.href} target="_blank" rel="noreferrer">
-                VIEW PROJECT <ArrowOutward fontSize="inherit" />
-              </a>
+              <div className={styles.projectActions}>
+                <a href={project.href} target="_blank" rel="noreferrer">
+                  VIEW PROJECT <ArrowOutward fontSize="inherit" />
+                </a>
+                {project.downloadUrl && (
+                  <a
+                    className={recipeDownloadBusy ? styles.downloadDisabled : styles.downloadButton}
+                    href={project.downloadUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-disabled={recipeDownloadBusy}
+                    onClick={(event) => {
+                      if (recipeDownloadBusy) {
+                        event.preventDefault()
+                        return
+                      }
+                      setRecipeDownloadBusy(true)
+                      recipeDownloadTimer.current = setTimeout(() => setRecipeDownloadBusy(false), 3000)
+                    }}
+                  >
+                    {recipeDownloadBusy ? "PLEASE WAIT..." : "DOWNLOAD APK"}
+                  </a>
+                )}
+              </div>
             </motion.article>
           ))}
         </div>
