@@ -19,15 +19,19 @@ const skills = [
 ]
 
 const workProjects = [
-  { number: "01", type: "MOBILE / BLE / IoT", title: "BLE Power", text: "Worked on BLE device communication, pairing and device-management flows. Implemented mobile data and state handling with Realm and Zustand, and contributed to Redis caching and GitHub Actions CI/CD.", href: GITHUB },
-  { number: "02", type: "MOBILE / CONNECTED HEALTH", title: "LIV App", text: "Developed connected-health mobile features including device link/unlink flows, Sleep and Activity modules, and REST API integration using React Native, BLE, Realm and Zustand.", href: GITHUB },
+  { number: "01", type: "MOBILE / BLE / IoT", title: "BLE Power", text: "Worked on BLE device communication, pairing and device-management flows. Managed local application data with Realm, implemented state handling with Zustand, and contributed to Redis caching and GitHub Actions CI/CD.", href: GITHUB },
+  { number: "02", type: "MOBILE / CONNECTED HEALTH", title: "LIV App", text: "Developed connected-health mobile features including device link/unlink flows, Sleep and Activity modules, and REST API integration using React Native, BLE, Realm and Zustand. Contributed to reliable local data persistence and database-backed app workflows.", href: GITHUB },
   { number: "03", type: "WEB / COMPANY", title: "Company Website", text: "Built and refined responsive company web pages with React and Next.js, including interactive UI, contact-form experiences and mobile-friendly navigation.", href: GITHUB },
 ]
 
 const personalProjects = [
-  { number: "01", type: "AI / WEB", title: "AI Resume Analyzer", text: "A React/Vite resume application integrating Google Gemini AI for resume analysis and ATS-focused insights, with PDF/DOCX document handling.", href: GITHUB + "/ai-resume" },
-  { number: "02", type: "AI / ANDROID", title: "Indian AI Recipes", text: "An open-source Android recipe app powered by Google AI, Perplexity and Grok AI. No login required.", href: GITHUB + "/Bharat-ai-recipe-app", downloadUrl: "https://expo.dev/artifacts/eas/0EgktOD1Ks5D5iwbDZxwHug-X52msopF5zd2Rgk7HoE.apk" },
-  { number: "03", type: "3D / WEB", title: "Ancient Dragon", text: "A cinematic web experience featuring a scroll-driven dragon transformation, frame-based animation, immersive visuals and responsive interactions.", href: "https://ancient-dragon.vercel.app/" },
+  { number: "01", type: "AI / WEB", title: "AI Resume Analyzer", text: "A React application with an Express backend for AI-assisted resume analysis, ATS-focused feedback and PDF/DOCX document processing.", href: GITHUB + "/ai-resume" },
+  { number: "02", type: "AI / ANDROID", title: "Indian AI Recipes — Android App", text: "An AI-powered Indian recipe companion built with React Native and Expo, featuring recipe discovery, AI Kitchen, favourites, chat history and offline connectivity handling.", href: GITHUB + "/Bharat-ai-recipe-app", downloadUrl: "https://expo.dev/artifacts/eas/0EgktOD1Ks5D5iwbDZxwHug-X52msopF5zd2Rgk7HoE.apk" },
+  { number: "03", type: "BACKEND / AI / DATABASES", title: "Indian AI Recipes — Backend", text: "Built an Express 5 REST API with Supabase PostgreSQL for recipe CRUD, search, profiles and favourites. Integrated Groq for AI recipe generation and Perplexity for the cooking-assistant chat endpoint.", href: GITHUB + "/indian-recipe-app-backend" },
+  { number: "04", type: "IoT / BACKEND / REAL-TIME", title: "IoT Device Monitoring Platform", text: "A personal full-stack IoT platform for device registration, telemetry ingestion, historical data, threshold alerts and live events. Uses Node.js, TypeScript, Express, MongoDB, Redis, Socket.IO, JWT/RBAC and Docker. Source repository is private.", privateProject: true },
+  { number: "05", type: "JAVASCRIPT / TYPESCRIPT / OPEN SOURCE", title: "Toonkit", text: "A developer toolkit for parsing and serializing TOON data, with HTTP client helpers and adapters for Express, Fastify, Hono and Next.js.", href: GITHUB + "/toonkit" },
+  { number: "06", type: "3D / WEB", title: "Ancient Dragon", text: "An immersive web experience featuring interactive 3D and canvas effects, constellation lore, scroll-driven visuals, animations and responsive layouts.", href: "https://ancient-dragon.vercel.app/" },
+  { number: "07", type: "WEB / REACT", title: "Weather App", text: "A React-based weather application built with Vite.", href: GITHUB + "/WeatherApp" },
 ]
 
 function WorldCanvas({ progress, mouseX, mouseY }) {
@@ -540,6 +544,7 @@ export default function Portfolio() {
             <h3>Skoegle IoT Innovations</h3>
             <p>Full Stack Developer <span>·</span> October 2024 — Present</p>
             <p className={styles.previousRole}>Previously: Web Developer Intern · July 2024 — September 2024</p>
+            <p className={styles.experienceContribution}><strong>Key contributions:</strong> database and local-data management, data persistence, caching, API integration, BLE workflows, mobile feature development and CI/CD.</p>
           </div>
           <span className={styles.experienceTag}>PROFESSIONAL WORK</span>
         </div>
@@ -561,9 +566,13 @@ export default function Portfolio() {
               <h3>{project.title}</h3>
               <p className={styles.projectDescription}>{project.text}</p>
               <div className={styles.projectActions}>
-                <a href={project.href} target="_blank" rel="noreferrer">
-                  VIEW PROJECT <ArrowOutward fontSize="inherit" />
-                </a>
+                {project.href ? (
+                  <a href={project.href} target="_blank" rel="noreferrer">
+                    VIEW PROJECT <ArrowOutward fontSize="inherit" />
+                  </a>
+                ) : project.privateProject ? (
+                  <span className={styles.privateProjectLabel}>PRIVATE REPOSITORY</span>
+                ) : null}
               </div>
             </motion.article>
           ))}
