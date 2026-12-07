@@ -14,6 +14,11 @@ const PERSON_SCHEMA = {
   jobTitle: "Full Stack Developer | React Native Developer",
   email: "bhargavhj7@gmail.com",
   telephone: "+91 8310320913",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressCountry: "IN",
+  },
   sameAs: [
     "https://linkedin.com/in/bhargav-hj-b0a9b7283",
     "https://github.com/bhargav7014",
@@ -21,7 +26,7 @@ const PERSON_SCHEMA = {
 }
 
 export const viewport = {
-  themeColor: "#020706",
+  themeColor: "#000000",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -30,12 +35,12 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bhargav HJ — Full Stack · Mobile · IoT Developer",
+    default: "Bhargav HJ — Full-Stack, Mobile & IoT Developer",
     template: "%s | Bhargav HJ",
   },
   description:
-    "Official portfolio of Bhargav HJ — Full Stack Developer building high-performance web applications, cross-platform mobile apps with React Native, and connected IoT/BLE solutions.",
-  applicationName: "Bhargav HJ Portfolio",
+    "Full-Stack Developer specializing in scalable web applications (React, Next.js), cross-platform mobile apps (React Native, Expo), and connected IoT/BLE solutions in Bengaluru.",
+  applicationName: "Bhargav HJ — Developer Portfolio",
   verification: {
     google: "0Zpzf75G51amanF11rVs_Wt99lejLq39j25ZZGSaZ5I",
   },
@@ -44,38 +49,39 @@ export const metadata = {
   publisher: "Bhargav HJ",
   keywords: [
     "Bhargav HJ",
+    "Web Development Bengaluru",
+    "App Development Bengaluru",
+    "Website Designer Bengaluru",
+    "Freelance Developer Bengaluru",
+    "Booking Website Bengaluru",
+    "WhatsApp AI Chatbot Bengaluru",
     "Full Stack Developer",
-    "Frontend Developer",
-    "Backend Developer",
     "React Developer",
     "Next.js Developer",
     "React Native Developer",
     "TypeScript",
     "Node.js",
     "IoT Developer",
-    "BLE Integration",
     "Mobile App Developer",
     "Bangalore Software Engineer",
-    "Portfolio",
-    "Web Developer",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Bhargav HJ — Full Stack · Mobile · IoT Developer",
+    title: "Bhargav HJ — Full-Stack, Mobile & IoT Developer",
     description:
-      "Full Stack Developer building high-performance web products, cross-platform mobile apps with React Native, and connected IoT systems.",
+      "Building digital products, mobile experiences, and connected IoT solutions across React, Next.js, React Native, Node.js, and BLE.",
     url: SITE_URL,
-    siteName: "Bhargav HJ Portfolio",
+    siteName: "Bhargav HJ",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhargav HJ — Full Stack · Mobile · IoT Developer",
+    title: "Bhargav HJ — Full-Stack, Mobile & IoT Developer",
     description:
-      "Full Stack Developer building high-performance web products, cross-platform mobile apps with React Native, and connected IoT systems.",
+      "Building digital products, mobile experiences, and connected IoT solutions.",
     creator: "@bhargavhj",
   },
   robots: {
