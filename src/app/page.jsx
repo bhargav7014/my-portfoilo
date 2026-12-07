@@ -18,12 +18,16 @@ const skills = [
   { title: "DEVOPS & TOOLS", number: "06", items: ["Git", "GitHub", "GitHub Actions", "VS Code", "Android Studio", "Postman", "Figma"], className: "devops" },
 ]
 
-const projects = [
-  { number: "01", type: "BLE / IoT", title: "BLE Power", text: "IoT mobile application work focused on BLE communication, device pairing and device management, using Realm Database and Zustand for local data and state handling.", href: GITHUB },
-  { number: "02", type: "AI / WEB", title: "AI Resume Analyzer", text: "React/Vite resume application integrating Google Gemini AI for resume analysis and ATS-focused insights, with PDF/DOCX document handling.", href: GITHUB + "/ai-resume" },
-  { number: "03", type: "MOBILE / IoT", title: "LIV App", text: "Connected-health mobile application work including device link/unlink flows, Sleep and Activity modules, and REST API integration.", href: GITHUB },
-  { number: "04", type: "AI / MOBILE", title: "Indian AI Recipes", text: "Open-source Android recipe app powered by Google AI, Perplexity and Grok AI. No login required.", href: GITHUB + "/Bharat-ai-recipe-app", downloadUrl: "https://expo.dev/artifacts/eas/0EgktOD1Ks5D5iwbDZxwHug-X52msopF5zd2Rgk7HoE.apk" },
-  { number: "05", type: "3D / WEB", title: "Ancient Dragon", text: "Cinematic 3D-inspired web experience featuring a scroll-driven dragon transformation, frame-based animation, immersive visuals and responsive interactions.", href: "https://ancient-dragon.vercel.app/" },
+const workProjects = [
+  { number: "01", type: "MOBILE / BLE / IoT", title: "BLE Power", text: "Worked on BLE device communication, pairing and device-management flows. Implemented mobile data and state handling with Realm and Zustand, and contributed to Redis caching and GitHub Actions CI/CD.", href: GITHUB },
+  { number: "02", type: "MOBILE / CONNECTED HEALTH", title: "LIV App", text: "Developed connected-health mobile features including device link/unlink flows, Sleep and Activity modules, and REST API integration using React Native, BLE, Realm and Zustand.", href: GITHUB },
+  { number: "03", type: "WEB / COMPANY", title: "Company Website", text: "Built and refined responsive company web pages with React and Next.js, including interactive UI, contact-form experiences and mobile-friendly navigation.", href: GITHUB },
+]
+
+const personalProjects = [
+  { number: "01", type: "AI / WEB", title: "AI Resume Analyzer", text: "A React/Vite resume application integrating Google Gemini AI for resume analysis and ATS-focused insights, with PDF/DOCX document handling.", href: GITHUB + "/ai-resume" },
+  { number: "02", type: "AI / ANDROID", title: "Indian AI Recipes", text: "An open-source Android recipe app powered by Google AI, Perplexity and Grok AI. No login required.", href: GITHUB + "/Bharat-ai-recipe-app", downloadUrl: "https://expo.dev/artifacts/eas/0EgktOD1Ks5D5iwbDZxwHug-X52msopF5zd2Rgk7HoE.apk" },
+  { number: "03", type: "3D / WEB", title: "Ancient Dragon", text: "A cinematic web experience featuring a scroll-driven dragon transformation, frame-based animation, immersive visuals and responsive interactions.", href: "https://ancient-dragon.vercel.app/" },
 ]
 
 function WorldCanvas({ progress, mouseX, mouseY }) {
@@ -440,7 +444,7 @@ export default function Portfolio() {
           BH<span>.</span>
         </a>
         <nav className={menu ? styles.mobileNav : styles.navLinks}>
-          {[["HOME", "top"], ["ABOUT", "about"], ["STACK", "skills"], ["WORK", "projects"], ["CONTACT", "contact"]].map(([label, id]) => (
+          {[["HOME", "top"], ["ABOUT", "about"], ["STACK", "skills"], ["EXPERIENCE", "projects"], ["PERSONAL", "personal"], ["CONTACT", "contact"]].map(([label, id]) => (
             <a
               key={id}
               href={`#${id}`}
@@ -526,13 +530,56 @@ export default function Portfolio() {
       <section id="projects" className={`${styles.section} ${styles.projects}`}>
         <div className={styles.sectionHeading}>
           <div>
-            <p className={styles.eyebrow}>04 — SELECTED WORK</p>
-            <h2>Things I&apos;ve<br /><em>built.</em></h2>
+            <p className={styles.eyebrow}>04 — PROFESSIONAL EXPERIENCE</p>
+            <h2>Work I&apos;ve<br /><em>contributed to.</em></h2>
           </div>
-          <p>Selected projects shaped by curiosity, collaboration and a bias toward shipping.</p>
+          <p>Selected product and engineering work from my role at Skoegle IoT Innovations.</p>
+        </div>
+        <div className={styles.experienceIntro}>
+          <div>
+            <h3>Skoegle IoT Innovations</h3>
+            <p>Full Stack Developer <span>·</span> October 2024 — Present</p>
+            <p className={styles.previousRole}>Previously: Web Developer Intern · July 2024 — September 2024</p>
+          </div>
+          <span className={styles.experienceTag}>PROFESSIONAL WORK</span>
         </div>
         <div className={styles.projectGrid}>
-          {projects.map((project, index) => (
+          {workProjects.map((project, index) => (
+            <motion.article
+              key={project.number}
+              className={styles.projectCard}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: index * 0.1 }}
+            >
+              <div className={styles.projectTop}>
+                <span>{project.number}</span>
+                <ArrowOutward fontSize="small" />
+              </div>
+              <p className={styles.eyebrow}>{project.type}</p>
+              <h3>{project.title}</h3>
+              <p className={styles.projectDescription}>{project.text}</p>
+              <div className={styles.projectActions}>
+                <a href={project.href} target="_blank" rel="noreferrer">
+                  VIEW PROJECT <ArrowOutward fontSize="inherit" />
+                </a>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
+      <section id="personal" className={`${styles.section} ${styles.projects} ${styles.personalProjects}`}>
+        <div className={styles.sectionHeading}>
+          <div>
+            <p className={styles.eyebrow}>05 — PERSONAL PROJECTS</p>
+            <h2>Built on my<br /><em>own initiative.</em></h2>
+          </div>
+          <p>Independent builds where I explore ideas, experiment with technologies and take products from concept to implementation.</p>
+        </div>
+        <div className={styles.projectGrid}>
+          {personalProjects.map((project, index) => (
             <motion.article
               key={project.number}
               className={styles.projectCard}
